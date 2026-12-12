@@ -3,6 +3,7 @@ build*/
 *.o
 *.a
 *.so
+.cache/
 
 # Python / tooling caches.
 __pycache__/
