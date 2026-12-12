@@ -1,5 +1,7 @@
 # litefs
 
+[简体中文](README.zh-CN.md) | English
+
 A single-node, high-performance file system in C++20, modelled on the design
 of [3FS](https://github.com/[redacted:model]/3FS): transactional key/value metadata,
 arithmetically addressed checksummed chunks, and a storage client that is the
