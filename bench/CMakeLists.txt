@@ -1,0 +1,2 @@
+add_executable(litefs_bench bench_main.cc)
+target_link_libraries(litefs_bench PRIVATE litefs_core)

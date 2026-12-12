@@ -1,0 +1,95 @@
+# Checks that are deliberately left out, and why:
+#
+#   bugprone-easily-swappable-parameters
+#       (id, offset, length) parameter pairs are inherent to a storage
+#       interface; the check cannot tell an intentional pair from a mistake.
+#   bugprone-unchecked-optional-access
+#       Result<T>::value() is the explicit unchecked accessor: callers test
+#       ok() first, which the check cannot see.
+#   bugprone-macro-parentheses
+#       LITEFS_ASSIGN_OR_RETURN takes a declaration, not an expression, so its
+#       first argument cannot be parenthesised.
+#   cert-err33-c
+#       Diagnostics printed by the command line tools and the tests go to
+#       stderr; a failed write there has nothing useful to report.
+#   cert-dcl50-cpp
+#       The logger is a printf-style variadic on purpose.
+---
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-unchecked-optional-access,
+  -bugprone-macro-parentheses,
+  performance-*,
+  portability-*,
+  concurrency-*,
+  modernize-use-override,
+  modernize-use-nullptr,
+  modernize-use-emplace,
+  modernize-use-equals-default,
+  modernize-use-equals-delete,
+  modernize-loop-convert,
+  modernize-pass-by-value,
+  modernize-concat-nested-namespaces,
+  readability-*,
+  -readability-magic-numbers,
+  -readability-identifier-length,
+  -readability-braces-around-statements,
+  -readability-implicit-bool-conversion,
+  -readability-function-cognitive-complexity,
+  -readability-else-after-return,
+  -readability-avoid-nested-conditional-operator,
+  misc-*,
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+  -misc-const-correctness,
+  -misc-use-anonymous-namespace,
+  -misc-no-recursion,
+  cert-*,
+  -cert-err33-c,
+  -cert-dcl50-cpp,
+  -cert-err58-cpp,
+  -cert-err34-c,
+  -cert-msc30-c,
+  -cert-msc50-cpp,
+  -cert-dcl16-c,
+  -cert-dcl21-cpp,
+  -cert-dcl58-cpp,
+  -cert-oop54-cpp,
+  -cert-exp42-c,
+  -cert-int36-c,
+  clang-analyzer-*,
+  -clang-analyzer-cplusplus.NewDeleteLeaks,
+  -clang-analyzer-optin.performance.Padding
+WarningsAsErrors: ''
+HeaderFilterRegex: 'litefs/.*'
+AnalyzeTemporaryDtors: false
+FormatStyle: file
+CheckOptions:
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: camelBack
+  - key: readability-identifier-naming.MethodCase
+    value: camelBack
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _
+  - key: readability-identifier-naming.EnumConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantPrefix
+    value: k
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: k
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: CamelCase
+  - key: readability-identifier-naming.ConstexprVariablePrefix
+    value: k
+  - key: readability-identifier-naming.TypeAliasCase
+    value: CamelCase
